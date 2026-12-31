@@ -1,4 +1,4 @@
-npm install lucide-react
+
 
 import React, { useState, useEffect, useRef } from "react";
 import {
