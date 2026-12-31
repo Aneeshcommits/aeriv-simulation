@@ -1,0 +1,173 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: #07111c;
+}
+
+.panel {
+  background: #101d2b;
+  border: 1px solid #233448;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.preset-btn:hover {
+  border-color: #38bdf8;
+  color: white;
+}
+
+.preset-btn.danger {
+  background: rgba(239,68,68,.12);
+  border-color: rgba(239,68,68,.4);
+  color: #f87171;
+}
+
+.signal-line {
+  height: 2px;
+  flex: 1;
+  background: #334155;
+  position: relative;
+  overflow: hidden;
+}
+
+.signal-active {
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+  animation: signalPulse .5s infinite alternate;
+}
+
+@keyframes signalPulse {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+
+.water-ripple {
+  opacity: .25;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    rgba(255,255,255,.2) 2px,
+    transparent 4px,
+    transparent 18px
+  );
+  animation: waterMove 4s linear infinite;
+}
+
+@keyframes waterMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(18px); }
+}
+
+.pond-ripple {
+  position: absolute;
+  width: 38px;
+  height: 12px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  animation: ripple 3s ease-in-out infinite;
+}
+
+@keyframes ripple {
+  0%,100% { transform: scale(.8); opacity: .2; }
+  50% { transform: scale(1.5); opacity: .7; }
+}
+
+.fish {
+  position: absolute;
+  z-index: 5;
+}
+
+.fish-calm {
+  animation: swim 4s ease-in-out infinite alternate;
+}
+
+.fish-stressed {
+  animation: stressedSwim .65s ease-in-out infinite alternate;
+}
+
+@keyframes swim {
+  from { transform: translate(0,0) scaleX(1); }
+  to { transform: translate(25px,-12px) scaleX(-1); }
+}
+
+@keyframes stressedSwim {
+  from { transform: translate(-5px,-5px) rotate(-8deg); }
+  to { transform: translate(12px,8px) rotate(8deg); }
+}
+
+.wheel-spin {
+  animation: spin .35s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.foam {
+  animation: bubbleRise 1s infinite alternate;
+}
+
+@keyframes bubbleRise {
+  from { transform: translateY(10px); opacity: .4; }
+  to { transform: translateY(-20px); opacity: 1; }
+}
+
+.critical-banner {
+  animation: warningFlash 1s ease-in-out infinite alternate;
+}
+
+@keyframes warningFlash {
+  from { box-shadow: 0 0 0 rgba(239,68,68,0); }
+  to { box-shadow: 0 0 18px rgba(239,68,68,.3); }
+}
+
+.wave-bar {
+  width: 3px;
+  height: 10px;
+  border-radius: 5px;
+  background: #f87171;
+  animation: audioWave .5s ease-in-out infinite alternate;
+}
+
+.wave-bar:nth-child(2n) {
+  animation-delay: .2s;
+}
+
+.wave-bar:nth-child(3n) {
+  animation-delay: .35s;
+}
+
+@keyframes audioWave {
+  from { height: 3px; }
+  to { height: 17px; }
+}
+
+input[type="range"] {
+  cursor: pointer;
+}
