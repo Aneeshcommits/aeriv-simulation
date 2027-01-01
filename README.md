@@ -4,7 +4,7 @@ AERIV – Smart Aquaculture Protection
 
 🚀 Live Demo
 
-Visit Aeriv: https://pond-pulse-aerator.lovable.app
+Visit Aeriv: https://aerivsimulatio-webapp.lovable.app
 
 ## Features
 
